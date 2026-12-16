@@ -1,3 +1,4 @@
+import { useGLTF } from "@react-three/drei";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { useRef } from "react"
 import { AmbientLight, TextureLoader } from "three";
@@ -9,15 +10,20 @@ export default function Exprience () {
 //    });
 
 //tecture
-const texture = useLoader(TextureLoader,"./texture.jpg");
-    return (
+// const texture = useLoader(TextureLoader,"./texture.jpg");
+
+//model 
+const {scene} = useGLTF("./bumblebee.glb");
+
+return (
         <>
        <ambientLight intensity={0.5} />
-       <directionalLight intensity={2} position={[2,0,0]} />
-          <mesh  >
+       {/* <directionalLight intensity={2} position={[2,0,0]} /> */}
+          {/* <mesh  >
                  <boxGeometry/>
-                 <meshStandardMaterial map={texture}/>
-             </mesh>
+                 <meshStandardMaterial map={texture} />
+             </mesh> */}
+             <primitive scale={5} position-y ={-2} object={scene}  />
         </>
     )
 }

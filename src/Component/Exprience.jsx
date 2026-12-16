@@ -1,5 +1,6 @@
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useLoader } from "@react-three/fiber";
 import { useRef } from "react"
+import { AmbientLight, TextureLoader } from "three";
 
 export default function Exprience () {
 //    const cubeRef = useRef(null);
@@ -7,11 +8,15 @@ export default function Exprience () {
 //      cubeRef.current.rotation.x += delta;
 //    });
 
+//tecture
+const texture = useLoader(TextureLoader,"./texture.jpg");
     return (
         <>
-          <mesh  ref={cubeRef}>
+       <ambientLight intensity={0.5} />
+       <directionalLight intensity={2} position={[2,0,0]} />
+          <mesh  >
                  <boxGeometry/>
-                 <meshBasicMaterial color={"red"} />
+                 <meshStandardMaterial map={texture}/>
              </mesh>
         </>
     )

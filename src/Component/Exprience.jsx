@@ -1,4 +1,4 @@
-import { useGLTF } from "@react-three/drei";
+import { Environment, EnvironmentMap, useGLTF } from "@react-three/drei";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { useRef } from "react"
 import { AmbientLight, TextureLoader } from "three";
@@ -14,7 +14,7 @@ export default function Exprience () {
 
 //model 
 const {scene} = useGLTF("./bumblebee.glb");
-
+{console.log(scene)}
 return (
         <>
        <ambientLight intensity={0.5} />
@@ -23,6 +23,7 @@ return (
                  <boxGeometry/>
                  <meshStandardMaterial map={texture} />
              </mesh> */}
+             <EnvironmentMap preset="sunshet"/>
              <primitive scale={5} position-y ={-2} object={scene}  />
         </>
     )
